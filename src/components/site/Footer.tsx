@@ -50,8 +50,7 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <Link
-                  to="/"
-                  hash="about"
+                  to="/about"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   About us
@@ -59,8 +58,23 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/"
-                  hash="reviews"
+                  to="/projects"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Projects
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/faqs"
+                  className="text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  FAQs
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/testimonials"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Reviews

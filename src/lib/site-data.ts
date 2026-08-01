@@ -15,13 +15,13 @@ export const business = {
 
 /** Site-wide nav. Hash targets are prefixed with "/" so they work from any page. */
 export const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Services", href: "/#services" },
-  { label: "Why us", href: "/#why" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Reviews", href: "/#reviews" },
-  { label: "FAQ", href: "/#faq" },
-];
+  { label: "About", to: "/about" },
+  { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "Reviews", to: "/testimonials" },
+  { label: "FAQs", to: "/faqs" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
 export type Service = {
   id: string;
