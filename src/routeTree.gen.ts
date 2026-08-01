@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCommercialElectricalRouteImport } from './routes/services.commercial-electrical'
 import { Route as ServicesElectricalServicesRouteImport } from './routes/services.electrical-services'
@@ -43,6 +45,11 @@ const CookiePolicyRoute = CookiePolicyRouteImport.update({
   path: '/cookie-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
@@ -56,6 +63,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   id: '/terms-and-conditions',
   path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
@@ -99,9 +111,11 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
@@ -114,9 +128,11 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
@@ -130,9 +146,11 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
   '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
@@ -147,9 +165,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/cookie-policy'
+    | '/faqs'
     | '/privacy-policy'
     | '/projects'
     | '/terms-and-conditions'
+    | '/testimonials'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
     | '/services/ev-charger-installation'
@@ -162,9 +182,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/cookie-policy'
+    | '/faqs'
     | '/privacy-policy'
     | '/projects'
     | '/terms-and-conditions'
+    | '/testimonials'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
     | '/services/ev-charger-installation'
@@ -177,9 +199,11 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/cookie-policy'
+    | '/faqs'
     | '/privacy-policy'
     | '/projects'
     | '/terms-and-conditions'
+    | '/testimonials'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
     | '/services/ev-charger-installation'
@@ -193,9 +217,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
+  FaqsRoute: typeof FaqsRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   ProjectsRoute: typeof ProjectsRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   ServicesCommercialElectricalRoute: typeof ServicesCommercialElectricalRoute
   ServicesElectricalServicesRoute: typeof ServicesElectricalServicesRoute
   ServicesEvChargerInstallationRoute: typeof ServicesEvChargerInstallationRoute
@@ -234,6 +260,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiePolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy-policy': {
       id: '/privacy-policy'
       path: '/privacy-policy'
@@ -253,6 +286,13 @@ declare module '@tanstack/react-router' {
       path: '/terms-and-conditions'
       fullPath: '/terms-and-conditions'
       preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/': {
@@ -305,9 +345,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   CookiePolicyRoute: CookiePolicyRoute,
+  FaqsRoute: FaqsRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
   ProjectsRoute: ProjectsRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  TestimonialsRoute: TestimonialsRoute,
   ServicesCommercialElectricalRoute: ServicesCommercialElectricalRoute,
   ServicesElectricalServicesRoute: ServicesElectricalServicesRoute,
   ServicesEvChargerInstallationRoute: ServicesEvChargerInstallationRoute,
