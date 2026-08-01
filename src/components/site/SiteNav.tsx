@@ -82,7 +82,12 @@ export function SiteNav() {
                 aria-expanded={servicesOpen}
                 aria-haspopup="true"
                 onClick={() => setServicesOpen((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-sm px-3 py-2 text-sm transition-colors hover:text-foreground",
+                  pathname.startsWith("/services")
+                    ? "font-medium text-foreground"
+                    : "text-muted-foreground",
+                )}
               >
                 Services
                 <ChevronDown
@@ -94,13 +99,23 @@ export function SiteNav() {
                 />
               </button>
               {servicesOpen && (
-                <ul className="absolute left-0 top-full mt-2 w-72 rounded-sm border border-hairline bg-background p-1.5 shadow-[0_24px_60px_-40px_oklch(0.19_0.01_60/0.8)]">
+                <ul className="absolute left-0 top-full mt-2 w-72 origin-top rounded-sm border border-hairline bg-background p-1.5 shadow-[0_24px_60px_-40px_oklch(0.19_0.01_60/0.8)] animate-in fade-in slide-in-from-top-1 duration-200">
+                  <li>
+                    <Link
+                      to="/services"
+                      className="block rounded-sm px-3 py-2.5 text-sm font-medium transition-colors hover:bg-surface"
+                      activeOptions={{ exact: true }}
+                      activeProps={{ className: "bg-surface" }}
+                    >
+                      All services
+                    </Link>
+                  </li>
                   {services.map((s) => (
                     <li key={s.id}>
                       <Link
                         to={s.path}
-                        className="block rounded-sm px-3 py-2.5 text-sm transition-colors hover:bg-surface"
-                        activeProps={{ className: "bg-surface font-medium" }}
+                        className="block rounded-sm px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-surface hover:text-foreground"
+                        activeProps={{ className: "bg-surface font-medium text-foreground" }}
                       >
                         {s.title}
                       </Link>
@@ -108,6 +123,7 @@ export function SiteNav() {
                   ))}
                 </ul>
               )}
+
             </li>
             {navLinks
               .filter((l) => l.label !== "Services")
