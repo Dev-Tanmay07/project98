@@ -8,6 +8,8 @@ import { StickyQuote } from "./StickyQuote";
 import { Contact } from "./Contact";
 import { Gallery, galleryItems } from "./Gallery";
 import { CallButton, Container, CtaBand, QuoteButton } from "./ui-bits";
+import { Breadcrumbs } from "./Breadcrumbs";
+import { Faq, Process } from "./ProcessFaq";
 
 export function ServicePage({ service }: { service: Service }) {
   const related = galleryItems.filter((g) => g.category === service.title);
@@ -21,25 +23,7 @@ export function ServicePage({ service }: { service: Service }) {
       <main id="main">
         <section className="pt-28 lg:pt-36">
           <Container>
-            <nav aria-label="Breadcrumb">
-              <ol className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <li>
-                  <Link to="/" className="hover:text-foreground">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden>/</li>
-                <li>
-                  <Link to="/" hash="services" className="hover:text-foreground">
-                    Services
-                  </Link>
-                </li>
-                <li aria-hidden>/</li>
-                <li aria-current="page" className="text-foreground">
-                  {service.title}
-                </li>
-              </ol>
-            </nav>
+            <Breadcrumbs items={[{ name: "Services", to: "/services" }, { name: service.title }]} />
 
             <div className="mt-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
               <div className="rise-in">
@@ -150,6 +134,8 @@ export function ServicePage({ service }: { service: Service }) {
           </Container>
         </section>
 
+        <Process />
+        <Faq />
         <Contact index={undefined} />
       </main>
       <Footer />
