@@ -52,25 +52,37 @@ function NotFoundComponent() {
             <QuoteButton />
             <CallButton />
           </div>
-          <ul className="mt-14 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              { to: "/", label: "Home" },
-              { to: "/services", label: "Services" },
-              { to: "/projects", label: "Projects" },
-              { to: "/testimonials", label: "Reviews" },
-              { to: "/faqs", label: "FAQs" },
-              { to: "/contact", label: "Contact" },
-            ].map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="block bg-background p-6 text-base transition-colors hover:bg-surface"
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-12 max-w-md">
+            <label htmlFor="notfound-search" className="eyebrow block text-muted-foreground">
+              Search this site
+            </label>
+            <input
+              id="notfound-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Try “EV charger” or “reviews”"
+              className="mt-3 w-full rounded-sm border border-hairline bg-background px-4 py-3 text-base outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand"
+            />
+          </div>
+          {matches.length > 0 ? (
+            <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+              {matches.map((l) => (
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
+                    className="block bg-background p-6 text-base transition-colors hover:bg-surface"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-8 text-sm text-muted-foreground">
+              No pages match “{query}”. Try the contact page and ask us directly.
+            </p>
+          )}
         </Container>
       </main>
       <Footer />
