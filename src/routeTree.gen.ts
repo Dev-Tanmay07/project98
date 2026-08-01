@@ -15,6 +15,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCommercialElectricalRouteImport } from './routes/services.commercial-electrical'
 import { Route as ServicesElectricalServicesRouteImport } from './routes/services.electrical-services'
 import { Route as ServicesEvChargerInstallationRouteImport } from './routes/services.ev-charger-installation'
@@ -49,6 +50,11 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   id: '/terms-and-conditions',
   path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesCommercialElectricalRoute =
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
   '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
   '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
   '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
   '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
   '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
   '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -136,6 +145,7 @@ export interface FileRouteTypes {
     | '/services/ev-charger-installation'
     | '/services/inspection-testing-eicr'
     | '/services/solar-battery-storage'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/services/ev-charger-installation'
     | '/services/inspection-testing-eicr'
     | '/services/solar-battery-storage'
+    | '/services'
   id:
     | '__root__'
     | '/'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/services/ev-charger-installation'
     | '/services/inspection-testing-eicr'
     | '/services/solar-battery-storage'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   ServicesEvChargerInstallationRoute: typeof ServicesEvChargerInstallationRoute
   ServicesInspectionTestingEicrRoute: typeof ServicesInspectionTestingEicrRoute
   ServicesSolarBatteryStorageRoute: typeof ServicesSolarBatteryStorageRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -220,6 +233,13 @@ declare module '@tanstack/react-router' {
       path: '/terms-and-conditions'
       fullPath: '/terms-and-conditions'
       preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/commercial-electrical': {
@@ -272,6 +292,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesEvChargerInstallationRoute: ServicesEvChargerInstallationRoute,
   ServicesInspectionTestingEicrRoute: ServicesInspectionTestingEicrRoute,
   ServicesSolarBatteryStorageRoute: ServicesSolarBatteryStorageRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
