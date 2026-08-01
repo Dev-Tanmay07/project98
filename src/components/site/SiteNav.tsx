@@ -112,25 +112,18 @@ export function SiteNav() {
             {navLinks
               .filter((l) => l.label !== "Services")
               .map((l) => (
-                <li key={l.href}>
-                  <a
-                    href={l.href}
+                <li key={l.to}>
+                  <Link
+                    to={l.to}
                     className="rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    activeProps={{ className: "text-foreground font-medium" }}
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-            <li>
-              <Link
-                to="/contact"
-                className="rounded-sm px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-                activeProps={{ className: "text-foreground font-medium" }}
-              >
-                Contact
-              </Link>
-            </li>
           </ul>
+
 
           <Link
             to="/contact"
