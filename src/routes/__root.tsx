@@ -13,6 +13,9 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
 import { ScrollTop } from "@/components/site/ScrollTop";
+import { SiteNav } from "@/components/site/SiteNav";
+import { Footer } from "@/components/site/Footer";
+import { CallButton, Container, QuoteButton } from "@/components/site/ui-bits";
 import { useRouterState } from "@tanstack/react-router";
 
 function NotFoundComponent() {
