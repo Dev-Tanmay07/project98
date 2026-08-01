@@ -155,9 +155,24 @@ export function SiteNav() {
       {open && (
         <div id="mobile-menu" className="border-t border-hairline bg-background lg:hidden">
           <ul className="mx-auto max-w-6xl px-5 py-2">
+            <li className="border-b border-hairline">
+              <Link
+                to="/services"
+                onClick={() => setOpen(false)}
+                className="block py-3.5 text-base font-medium"
+                activeProps={{ className: "text-brand" }}
+              >
+                All services
+              </Link>
+            </li>
             {services.map((s) => (
               <li key={s.id} className="border-b border-hairline">
-                <Link to={s.path} onClick={() => setOpen(false)} className="block py-3.5 text-base">
+                <Link
+                  to={s.path}
+                  onClick={() => setOpen(false)}
+                  className="block py-3.5 pl-4 text-base text-muted-foreground"
+                  activeProps={{ className: "text-foreground font-medium" }}
+                >
                   {s.title}
                 </Link>
               </li>
@@ -165,18 +180,19 @@ export function SiteNav() {
             {navLinks
               .filter((l) => l.label !== "Services")
               .map((l) => (
-                <li key={l.href} className="border-b border-hairline">
-                  <a href={l.href} onClick={() => setOpen(false)} className="block py-3.5 text-base">
+                <li key={l.to} className="border-b border-hairline last:border-b-0">
+                  <Link
+                    to={l.to}
+                    onClick={() => setOpen(false)}
+                    className="block py-3.5 text-base"
+                    activeProps={{ className: "text-brand font-medium" }}
+                  >
                     {l.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-            <li>
-              <Link to="/contact" onClick={() => setOpen(false)} className="block py-3.5 text-base">
-                Contact
-              </Link>
-            </li>
           </ul>
+
         </div>
       )}
     </header>
