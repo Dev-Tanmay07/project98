@@ -11,28 +11,57 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
+import { ScrollTop } from "@/components/site/ScrollTop";
+import { SiteNav } from "@/components/site/SiteNav";
+import { Footer } from "@/components/site/Footer";
+import { CallButton, Container, QuoteButton } from "@/components/site/ui-bits";
+import { useRouterState } from "@tanstack/react-router";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <>
+      <SiteNav />
+      <main id="main" className="pt-28 lg:pt-36">
+        <Container>
+          <p className="eyebrow text-brand">404</p>
+          <h1 className="mt-4 max-w-3xl text-[clamp(2.25rem,7vw,4rem)] leading-[1]">
+            That page has been moved or never existed.
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
+            Nothing lost — here's where most people were heading. Or call and you'll speak
+            to the electrician directly.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <QuoteButton />
+            <CallButton />
+          </div>
+          <ul className="mt-14 grid gap-px overflow-hidden rounded-sm border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { to: "/", label: "Home" },
+              { to: "/services", label: "Services" },
+              { to: "/projects", label: "Projects" },
+              { to: "/testimonials", label: "Reviews" },
+              { to: "/faqs", label: "FAQs" },
+              { to: "/contact", label: "Contact" },
+            ].map((l) => (
+              <li key={l.to}>
+                <Link
+                  to={l.to}
+                  className="block bg-background p-6 text-base transition-colors hover:bg-surface"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </main>
+      <Footer />
+    </>
   );
 }
+
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
@@ -77,23 +106,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "J's Electrical Ltd — Electricians in Swindon" },
+      {
+        name: "description",
+        content:
+          "NICEIC approved electricians serving Swindon and Wiltshire since 2007.",
+      },
+      { property: "og:site_name", content: "J's Electrical Ltd" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "theme-color", content: "#f7f5f0" },
+      { property: "og:title", content: "J's Electrical Ltd — Electricians in Swindon" },
+      { name: "twitter:title", content: "J's Electrical Ltd — Electricians in Swindon" },
+      { property: "og:description", content: "NICEIC approved electricians serving Swindon and Wiltshire since 2007." },
+      { name: "twitter:description", content: "NICEIC approved electricians serving Swindon and Wiltshire since 2007." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39578e3c-189f-434a-8e2c-ac315491f819/id-preview-8070ec2d--62b99385-a40e-4df1-b4a9-7a409df2206b.lovable.app-1785571370923.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/39578e3c-189f-434a-8e2c-ac315491f819/id-preview-8070ec2d--62b99385-a40e-4df1-b4a9-7a409df2206b.lovable.app-1785571370923.png" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Work+Sans:wght@300;400;500;600&display=swap",
+      },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
     ],
   }),
+
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -116,11 +162,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div key={pathname} className="page-enter">
+        <Outlet />
+      </div>
+      <ScrollTop />
+      <Toaster position="bottom-right" />
     </QueryClientProvider>
   );
 }
+

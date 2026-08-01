@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Netlify form detection</title></head>
+  <body>
+    <!-- Static form so Netlify's build-time parser registers the enquiry form. -->
+    <form name="enquiry" data-netlify="true" data-netlify-honeypot="company-website" hidden>
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <input type="email" name="email" />
+      <input type="text" name="service" />
+      <textarea name="message"></textarea>
+      <input type="text" name="submittedAt" />
+      <input type="text" name="subject" />
+      <input type="text" name="_recipient" />
+      <input type="text" name="page" />
+      <input type="text" name="company-website" />
+    </form>
+  </body>
+</html>

@@ -10,33 +10,277 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesCommercialRouteImport } from './routes/services.commercial'
+import { Route as ServicesCommercialElectricalRouteImport } from './routes/services.commercial-electrical'
+import { Route as ServicesElectricalRouteImport } from './routes/services.electrical'
+import { Route as ServicesElectricalServicesRouteImport } from './routes/services.electrical-services'
+import { Route as ServicesEvChargerInstallationRouteImport } from './routes/services.ev-charger-installation'
+import { Route as ServicesInspectionTestingRouteImport } from './routes/services.inspection-testing'
+import { Route as ServicesInspectionTestingEicrRouteImport } from './routes/services.inspection-testing-eicr'
+import { Route as ServicesSolarBatteryRouteImport } from './routes/services.solar-battery'
+import { Route as ServicesSolarBatteryStorageRouteImport } from './routes/services.solar-battery-storage'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CookiePolicyRoute = CookiePolicyRouteImport.update({
+  id: '/cookie-policy',
+  path: '/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCommercialRoute = ServicesCommercialRouteImport.update({
+  id: '/services/commercial',
+  path: '/services/commercial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesCommercialElectricalRoute =
+  ServicesCommercialElectricalRouteImport.update({
+    id: '/services/commercial-electrical',
+    path: '/services/commercial-electrical',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesElectricalRoute = ServicesElectricalRouteImport.update({
+  id: '/services/electrical',
+  path: '/services/electrical',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesElectricalServicesRoute =
+  ServicesElectricalServicesRouteImport.update({
+    id: '/services/electrical-services',
+    path: '/services/electrical-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesEvChargerInstallationRoute =
+  ServicesEvChargerInstallationRouteImport.update({
+    id: '/services/ev-charger-installation',
+    path: '/services/ev-charger-installation',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesInspectionTestingRoute =
+  ServicesInspectionTestingRouteImport.update({
+    id: '/services/inspection-testing',
+    path: '/services/inspection-testing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesInspectionTestingEicrRoute =
+  ServicesInspectionTestingEicrRouteImport.update({
+    id: '/services/inspection-testing-eicr',
+    path: '/services/inspection-testing-eicr',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesSolarBatteryRoute = ServicesSolarBatteryRouteImport.update({
+  id: '/services/solar-battery',
+  path: '/services/solar-battery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSolarBatteryStorageRoute =
+  ServicesSolarBatteryStorageRouteImport.update({
+    id: '/services/solar-battery-storage',
+    path: '/services/solar-battery-storage',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/services/commercial': typeof ServicesCommercialRoute
+  '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
+  '/services/electrical': typeof ServicesElectricalRoute
+  '/services/electrical-services': typeof ServicesElectricalServicesRoute
+  '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
+  '/services/inspection-testing': typeof ServicesInspectionTestingRoute
+  '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
+  '/services/solar-battery': typeof ServicesSolarBatteryRoute
+  '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/services/commercial': typeof ServicesCommercialRoute
+  '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
+  '/services/electrical': typeof ServicesElectricalRoute
+  '/services/electrical-services': typeof ServicesElectricalServicesRoute
+  '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
+  '/services/inspection-testing': typeof ServicesInspectionTestingRoute
+  '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
+  '/services/solar-battery': typeof ServicesSolarBatteryRoute
+  '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/cookie-policy': typeof CookiePolicyRoute
+  '/faqs': typeof FaqsRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/testimonials': typeof TestimonialsRoute
+  '/services/commercial': typeof ServicesCommercialRoute
+  '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
+  '/services/electrical': typeof ServicesElectricalRoute
+  '/services/electrical-services': typeof ServicesElectricalServicesRoute
+  '/services/ev-charger-installation': typeof ServicesEvChargerInstallationRoute
+  '/services/inspection-testing': typeof ServicesInspectionTestingRoute
+  '/services/inspection-testing-eicr': typeof ServicesInspectionTestingEicrRoute
+  '/services/solar-battery': typeof ServicesSolarBatteryRoute
+  '/services/solar-battery-storage': typeof ServicesSolarBatteryStorageRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cookie-policy'
+    | '/faqs'
+    | '/privacy-policy'
+    | '/projects'
+    | '/terms-and-conditions'
+    | '/testimonials'
+    | '/services/commercial'
+    | '/services/commercial-electrical'
+    | '/services/electrical'
+    | '/services/electrical-services'
+    | '/services/ev-charger-installation'
+    | '/services/inspection-testing'
+    | '/services/inspection-testing-eicr'
+    | '/services/solar-battery'
+    | '/services/solar-battery-storage'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cookie-policy'
+    | '/faqs'
+    | '/privacy-policy'
+    | '/projects'
+    | '/terms-and-conditions'
+    | '/testimonials'
+    | '/services/commercial'
+    | '/services/commercial-electrical'
+    | '/services/electrical'
+    | '/services/electrical-services'
+    | '/services/ev-charger-installation'
+    | '/services/inspection-testing'
+    | '/services/inspection-testing-eicr'
+    | '/services/solar-battery'
+    | '/services/solar-battery-storage'
+    | '/services'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/cookie-policy'
+    | '/faqs'
+    | '/privacy-policy'
+    | '/projects'
+    | '/terms-and-conditions'
+    | '/testimonials'
+    | '/services/commercial'
+    | '/services/commercial-electrical'
+    | '/services/electrical'
+    | '/services/electrical-services'
+    | '/services/ev-charger-installation'
+    | '/services/inspection-testing'
+    | '/services/inspection-testing-eicr'
+    | '/services/solar-battery'
+    | '/services/solar-battery-storage'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  CookiePolicyRoute: typeof CookiePolicyRoute
+  FaqsRoute: typeof FaqsRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ProjectsRoute: typeof ProjectsRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  TestimonialsRoute: typeof TestimonialsRoute
+  ServicesCommercialRoute: typeof ServicesCommercialRoute
+  ServicesCommercialElectricalRoute: typeof ServicesCommercialElectricalRoute
+  ServicesElectricalRoute: typeof ServicesElectricalRoute
+  ServicesElectricalServicesRoute: typeof ServicesElectricalServicesRoute
+  ServicesEvChargerInstallationRoute: typeof ServicesEvChargerInstallationRoute
+  ServicesInspectionTestingRoute: typeof ServicesInspectionTestingRoute
+  ServicesInspectionTestingEicrRoute: typeof ServicesInspectionTestingEicrRoute
+  ServicesSolarBatteryRoute: typeof ServicesSolarBatteryRoute
+  ServicesSolarBatteryStorageRoute: typeof ServicesSolarBatteryStorageRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +292,156 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookie-policy': {
+      id: '/cookie-policy'
+      path: '/cookie-policy'
+      fullPath: '/cookie-policy'
+      preLoaderRoute: typeof CookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/commercial': {
+      id: '/services/commercial'
+      path: '/services/commercial'
+      fullPath: '/services/commercial'
+      preLoaderRoute: typeof ServicesCommercialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/commercial-electrical': {
+      id: '/services/commercial-electrical'
+      path: '/services/commercial-electrical'
+      fullPath: '/services/commercial-electrical'
+      preLoaderRoute: typeof ServicesCommercialElectricalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/electrical': {
+      id: '/services/electrical'
+      path: '/services/electrical'
+      fullPath: '/services/electrical'
+      preLoaderRoute: typeof ServicesElectricalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/electrical-services': {
+      id: '/services/electrical-services'
+      path: '/services/electrical-services'
+      fullPath: '/services/electrical-services'
+      preLoaderRoute: typeof ServicesElectricalServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ev-charger-installation': {
+      id: '/services/ev-charger-installation'
+      path: '/services/ev-charger-installation'
+      fullPath: '/services/ev-charger-installation'
+      preLoaderRoute: typeof ServicesEvChargerInstallationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/inspection-testing': {
+      id: '/services/inspection-testing'
+      path: '/services/inspection-testing'
+      fullPath: '/services/inspection-testing'
+      preLoaderRoute: typeof ServicesInspectionTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/inspection-testing-eicr': {
+      id: '/services/inspection-testing-eicr'
+      path: '/services/inspection-testing-eicr'
+      fullPath: '/services/inspection-testing-eicr'
+      preLoaderRoute: typeof ServicesInspectionTestingEicrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/solar-battery': {
+      id: '/services/solar-battery'
+      path: '/services/solar-battery'
+      fullPath: '/services/solar-battery'
+      preLoaderRoute: typeof ServicesSolarBatteryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/solar-battery-storage': {
+      id: '/services/solar-battery-storage'
+      path: '/services/solar-battery-storage'
+      fullPath: '/services/solar-battery-storage'
+      preLoaderRoute: typeof ServicesSolarBatteryStorageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  CookiePolicyRoute: CookiePolicyRoute,
+  FaqsRoute: FaqsRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ProjectsRoute: ProjectsRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
+  TestimonialsRoute: TestimonialsRoute,
+  ServicesCommercialRoute: ServicesCommercialRoute,
+  ServicesCommercialElectricalRoute: ServicesCommercialElectricalRoute,
+  ServicesElectricalRoute: ServicesElectricalRoute,
+  ServicesElectricalServicesRoute: ServicesElectricalServicesRoute,
+  ServicesEvChargerInstallationRoute: ServicesEvChargerInstallationRoute,
+  ServicesInspectionTestingRoute: ServicesInspectionTestingRoute,
+  ServicesInspectionTestingEicrRoute: ServicesInspectionTestingEicrRoute,
+  ServicesSolarBatteryRoute: ServicesSolarBatteryRoute,
+  ServicesSolarBatteryStorageRoute: ServicesSolarBatteryStorageRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
