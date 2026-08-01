@@ -18,7 +18,23 @@ import { Footer } from "@/components/site/Footer";
 import { CallButton, Container, QuoteButton } from "@/components/site/ui-bits";
 import { useRouterState } from "@tanstack/react-router";
 
+const notFoundLinks = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About us" },
+  { to: "/services", label: "Services" },
+  { to: "/projects", label: "Projects" },
+  { to: "/testimonials", label: "Reviews" },
+  { to: "/faqs", label: "FAQs" },
+  { to: "/contact", label: "Contact" },
+];
+
 function NotFoundComponent() {
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const matches = q
+    ? notFoundLinks.filter((l) => l.label.toLowerCase().includes(q) || l.to.includes(q))
+    : notFoundLinks;
+
   return (
     <>
       <SiteNav />
