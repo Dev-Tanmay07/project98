@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
-import { services, localBusinessSchema } from "@/lib/site-data";
+import { services, localBusinessSchema, faqs } from "@/lib/site-data";
 import { breadcrumbSchema, pageHead } from "@/lib/seo";
 
 const service = services.find((s) => s.id === "inspection")!;
@@ -26,9 +26,22 @@ export const Route = createFileRoute("/services/inspection-testing-eicr")({
       },
       {
         type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+      {
+        type: "application/ld+json",
         children: JSON.stringify(
           breadcrumbSchema([
             { name: "Home", item: "/" },
+            { name: "Services", item: "/services" },
             { name: service.title, item: service.path },
           ]),
         ),
