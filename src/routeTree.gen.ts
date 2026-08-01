@@ -14,6 +14,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiePolicyRouteImport } from './routes/cookie-policy'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCommercialElectricalRouteImport } from './routes/services.commercial-electrical'
@@ -45,6 +46,11 @@ const CookiePolicyRoute = CookiePolicyRouteImport.update({
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   id: '/privacy-policy',
   path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
@@ -94,6 +100,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
@@ -123,6 +131,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/cookie-policy': typeof CookiePolicyRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
+  '/projects': typeof ProjectsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/services/commercial-electrical': typeof ServicesCommercialElectricalRoute
   '/services/electrical-services': typeof ServicesElectricalServicesRoute
@@ -139,6 +148,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookie-policy'
     | '/privacy-policy'
+    | '/projects'
     | '/terms-and-conditions'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookie-policy'
     | '/privacy-policy'
+    | '/projects'
     | '/terms-and-conditions'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/cookie-policy'
     | '/privacy-policy'
+    | '/projects'
     | '/terms-and-conditions'
     | '/services/commercial-electrical'
     | '/services/electrical-services'
@@ -182,6 +194,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CookiePolicyRoute: typeof CookiePolicyRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ProjectsRoute: typeof ProjectsRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   ServicesCommercialElectricalRoute: typeof ServicesCommercialElectricalRoute
   ServicesElectricalServicesRoute: typeof ServicesElectricalServicesRoute
@@ -226,6 +239,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy-policy'
       fullPath: '/privacy-policy'
       preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-conditions': {
@@ -286,6 +306,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CookiePolicyRoute: CookiePolicyRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ProjectsRoute: ProjectsRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   ServicesCommercialElectricalRoute: ServicesCommercialElectricalRoute,
   ServicesElectricalServicesRoute: ServicesElectricalServicesRoute,
